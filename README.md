@@ -24,7 +24,7 @@ Pixel Transparency recreates the reflective look of a Game Boy Color LCD. Bright
 - Soft and Accurate modes control how the grid combines with the screen effects.
 - Shared cache passes handle shadows, film noise, and lighting.
 
-## Install and load
+## Install and load in RetroArch
 
 1. Download this repository and copy the contents of [`pixel_transparency-slang/`](pixel_transparency-slang/) into RetroArch’s Slang shader directory. Keep the folder structure intact.
 2. Load a game with a video driver that supports Slang shaders.

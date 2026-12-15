@@ -11,6 +11,7 @@
                           |_|      TRANSPARENCY PARAMETERS  |___/
     v3.0 by mattakins
     Copyright (C) 2025-2026 Matt Akins.
+    License: MIT
 
     Shared Pixel Transparency controls used by the cache and compositor stages.
     Preserves parameter identifiers, ordering, defaults and ranges.

@@ -13,6 +13,7 @@
                           |_|                 SHADOW CACHE  |___/
     v3.0 by mattakins
     Copyright (C) 2025-2026 Matt Akins.
+    License: MIT
 
     Builds the source-cell shadow cache before LCD rendering.
 

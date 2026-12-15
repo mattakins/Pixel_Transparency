@@ -11,6 +11,7 @@
                           |_|                              |___/
     v1.1 by mattakins
     Copyright (C) 2025 Matt Akins.
+    License: MIT
 
     Grid shaders look great on Game Boy Color games - except for one glaring issue.
 

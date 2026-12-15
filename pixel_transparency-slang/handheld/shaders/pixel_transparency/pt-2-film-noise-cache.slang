@@ -13,6 +13,7 @@
                           |_|             FILM NOISE CACHE  |___/
     v3.0 by mattakins
     Copyright (C) 2025-2026 Matt Akins.
+    License: MIT
 
     Caches four procedural noise corners per lattice cell for the sunlight field.
     Sunlight Shimmer only; the preset uses a 128 x 128 floating-point texture.

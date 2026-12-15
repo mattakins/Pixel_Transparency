@@ -11,6 +11,7 @@
                           |_|          SUNLIGHT PARAMETERS  |___/
     v3.0 by mattakins
     Copyright (C) 2025-2026 Matt Akins.
+    License: MIT
 
     Shared Sunlight Shimmer controls for the lighting cache and compositor.
     Preserves parameter identifiers, ordering, defaults and ranges.

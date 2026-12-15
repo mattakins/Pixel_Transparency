@@ -82,3 +82,20 @@ The [`pixel_transparency-glsl/`](pixel_transparency-glsl/) folder contains the o
 ## Earlier release comparison
 
 ![Pixel Transparency with LCD1x](Screenshots/lcd1x%20-%202.png)
+
+## License
+
+Pixel Transparency is [MIT licensed](LICENSE), except for the grid code adapted from other shaders. Each grid folder keeps the license of the shader it adapts:
+
+| Grid folder | Adapted from | License |
+|---|---|---|
+| `authentic_gbc_fast` | Authentic GBC by fishku | Public domain (CC0) |
+| `lcd3x` | lcd3x by Gigaherz | Public domain |
+| `lcd1x` | lcd1x by jdgleaver, based on lcd3x | GPL-2.0-or-later |
+| `zfast_lcd` | zfast_lcd by Greg Hogan (SoltanGris42) | GPL-2.0-or-later |
+| `simpletex_lcd` | simpletex_lcd by jdgleaver, using zfast_lcd's line weighting | GPL-2.0-or-later |
+| `lcd-grid-v2` | lcd-grid-v2 by cgwg | None stated upstream |
+
+The MIT license doesn't cover the bundled standalone shaders (`lcd1x`, `lcd3x`, `zfast_lcd`, `simpletex_lcd`, `lcd-grid-v2`, `authentic_gbc` and `misc/shaders/coverage`). They keep the licenses in their own headers.
+
+To use Pixel Transparency under MIT terms only, delete the grid folders you can't use and their presets. Authentic GBC and LCD3x work under MIT terms.

@@ -11,6 +11,7 @@
                           |_|      TRANSPARENCY COMPOSITOR  |___/
     v3.0 by mattakins
     Copyright (C) 2025-2026 Matt Akins.
+    License: MIT
 
     Grid shaders look great on Game Boy Color games - except for one glaring issue.
 

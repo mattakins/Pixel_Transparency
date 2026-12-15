@@ -25,8 +25,8 @@
 
 */
 
-// Final-pass transparency shared by all six grids. Source sampling stays nearest.
-// The five non-Authentic grids supply their LCD sample through sampleLCD().
+// Final-pass transparency shared by every grid. Source sampling stays nearest.
+// Grids without PT_COMPOSITOR_UNIFORMS supply their LCD sample through sampleLCD().
 
 #pragma name Pixel_Transparency
 #include "pt-params.inc"

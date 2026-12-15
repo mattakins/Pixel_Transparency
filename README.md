@@ -55,6 +55,26 @@ The grid section in **Shader Parameters** offers two modes:
 
 The `pixel_transparency-accurate.slangp` and `sunlight_shimmer-accurate.slangp` shortcuts select Authentic GBC with Accurate mode enabled. The other presets default to Soft mode.
 
+## How the shader is organized
+
+The shader lives in [`handheld/shaders/pixel_transparency/`](pixel_transparency-slang/handheld/shaders/pixel_transparency/):
+
+- **`pt-*.inc`, `pt-*.slang`, `pixel_transparency.inc`, `sunlight_shimmer.inc`:** shared Pixel Transparency code. None of it is grid-specific.
+- **`grids/<name>/`:** one folder per grid, holding everything that grid needs:
+  - `grid.inc`: the grid's own code.
+  - `parameters.inc`: its controls.
+  - `input.slang`, `pixel_transparency.slang`, `sunlight_shimmer.slang`: its passes.
+
+Each grid pass includes a shared head file, then the grid's `grid.inc`, then a shared tail file:
+
+```glsl
+#include "../../pt-compositor.inc"       // shared setup
+#include "grid.inc"                      // this grid's code
+#include "../../pt-compositor-main.inc"  // shared entry point
+```
+
+To add a grid, copy a similar grid's folder, replace its `grid.inc` and `parameters.inc`, and add two presets in `presets/pixel_transparency/`. The shared files don't change.
+
 ## Other downloads
 
 The [`pixel_transparency-glsl/`](pixel_transparency-glsl/) folder contains the older GLSL release. It has not been updated to the v3.0 pipeline.

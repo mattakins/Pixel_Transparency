@@ -11,8 +11,9 @@
                           |_|              GRID PARAMETERS  |___/
     v3.0 by mattakins
     Copyright (C) 2025-2026 Matt Akins.
+    License: MIT
 
-    Grid controls shared by all six grids. Each family's parameters.inc holds
+    Grid controls shared by every grid. Each family's parameters.inc holds
     its own controls and uniform layout, then includes this file.
 
 */

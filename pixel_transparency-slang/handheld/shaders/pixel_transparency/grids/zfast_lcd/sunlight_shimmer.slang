@@ -6,4 +6,6 @@
 #include "parameters.inc"
 #define PT_LIGHT_FIELD
 #include "../../pt-compositor.inc"
+#include "grid.inc"
+#include "../../pt-compositor-main.inc"
 #include "../../pt-params-sunlight.inc"

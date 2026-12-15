@@ -1,6 +1,6 @@
 shaders = 8
 
-shader0 = ../../handheld/shaders/authentic_gbc/to_lin_fast.slang
+shader0 = ../../handheld/shaders/pixel_transparency/grids/authentic_gbc_fast/to_lin_fast.slang
 filter_linear0 = false
 scale_type0 = source
 srgb_framebuffer0 = true

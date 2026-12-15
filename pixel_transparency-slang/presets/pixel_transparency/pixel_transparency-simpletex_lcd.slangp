@@ -19,7 +19,7 @@ shader2 = ../../handheld/shaders/pixel_transparency/grids/simpletex_lcd/pixel_tr
 filter_linear2 = false
 
 textures = "BACKGROUND"
-BACKGROUND = ../../handheld/shaders/simpletex_lcd/png/2k/textured_paper.png
+BACKGROUND = ../../handheld/shaders/pixel_transparency/grids/simpletex_lcd/textured_paper.png
 BACKGROUND_linear = false
 GRID_INTENSITY = "0.65"
 GRID_WIDTH = "0.65"

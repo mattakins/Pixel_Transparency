@@ -7,7 +7,7 @@
 // Keep the standalone LCD shader and its native colour-conversion pass intact.
 
 #pragma stage vertex
-#include "../../../authentic_gbc/shared.inc"
+#include "shared.inc"
 // Grid geometry and sampling coordinates shared by the separate stages.
 layout(location = 12) out vec4 lcd_subpx_rect1;
 layout(location = 13) out vec4 lcd_subpx_rect2;

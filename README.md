@@ -96,6 +96,6 @@ Pixel Transparency is [MIT licensed](LICENSE), except for the grid code adapted 
 | `simpletex_lcd` | simpletex_lcd by jdgleaver, using zfast_lcd's line weighting | GPL-2.0-or-later |
 | `lcd-grid-v2` | lcd-grid-v2 by cgwg | None stated upstream |
 
-The MIT license doesn't cover the bundled standalone shaders (`lcd1x`, `lcd3x`, `zfast_lcd`, `simpletex_lcd`, `lcd-grid-v2`, `authentic_gbc` and `misc/shaders/coverage`). They keep the licenses in their own headers.
+Each grid folder holds everything that grid needs, including support files such as Authentic GBC's color pass and simpletex_lcd's paper texture, so a folder's license covers all of its files.
 
 To use Pixel Transparency under MIT terms only, delete the grid folders you can't use and their presets. Authentic GBC and LCD3x work under MIT terms.

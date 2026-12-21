@@ -23,6 +23,8 @@ Pixel Transparency recreates the reflective look of a Game Boy Color LCD. Bright
 - AGS001 and Dot bring both effects to eight grid styles.
 - Each effect has its own preset folder and an Accurate shortcut.
 - Grid code and assets live in separate folders alongside the shared core.
+- LCD grids are integrated into the shader pipeline.
+- Shared cache passes handle shadows, film noise, and lighting.
 
 ## Install and load in RetroArch
 

@@ -7,7 +7,7 @@
 </p>
 
 # Pixel Transparency Shader
-_v3.0 by mattakins · Copyright (C) 2025–2026 Matt Akins._
+_v3.1 by mattakins · Copyright (C) 2025–2026 Matt Akins._
 
 <img width="2240" height="1008" alt="image (28)" src="https://github.com/user-attachments/assets/226d963a-0a63-4959-a64f-4f16d45d55f4" />
 
@@ -17,12 +17,11 @@ Pixel Transparency recreates the reflective look of a Game Boy Color LCD. Bright
 
 <a href='https://ko-fi.com/W7W51SGAZ2' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofi5.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
 
-## What’s new in v3.0
+## What’s new in v3.1
 
-- LCD grids are integrated into the shader pipeline.
-- Pixel Transparency and Sunlight Shimmer each include eight grid styles.
-- Soft and Accurate modes control how the grid combines with the screen effects.
-- Shared cache passes handle shadows, film noise, and lighting.
+- AGS001 and Dot bring both effects to eight grid styles.
+- Each effect has its own preset folder and an Accurate shortcut.
+- Grid code and assets live in separate folders alongside the shared core.
 
 ## Install and load in RetroArch
 
@@ -58,7 +57,7 @@ To remove a grid, delete its folder and both matching presets. If you remove Aut
 
 ## Other downloads
 
-The [`pixel_transparency-glsl/`](pixel_transparency-glsl/) folder contains the older GLSL release. It has not been updated to the v3.0 pipeline.
+The [`pixel_transparency-glsl/`](pixel_transparency-glsl/) folder contains the older GLSL release. It has not been updated to the v3.1 pipeline.
 
 ![Pixel Transparency with LCD1x](Screenshots/lcd1x%20-%202.png)
 

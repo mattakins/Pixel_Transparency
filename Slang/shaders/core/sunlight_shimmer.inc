@@ -9,7 +9,7 @@
    | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
    |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
                           |_|             SUNLIGHT SHIMMER  |___/
-    v3.0 by mattakins
+    v3.1 by mattakins
     Copyright (C) 2025-2026 Matt Akins.
     License: MIT
 
@@ -24,7 +24,7 @@
     Tilt your device and shadows shift with it. Glare sweeps across your screen. And just like the
     Game Boy Color in sunlight, you see a brilliant rainbow shimmer in the background.
 
-    Load a preset from presets/pixel_transparency/ to get the effect with your favourite grid built in.
+    Choose a grid in the Pixel Transparency or Sunlight Shimmer preset folder.
 
     Applies the cached optical field to the full-resolution transparency result.
     Keeps reflection handling and final-dither hooks in the output stage.

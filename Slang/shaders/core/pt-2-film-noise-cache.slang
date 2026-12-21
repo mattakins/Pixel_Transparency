@@ -11,7 +11,7 @@
    | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
    |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
                           |_|             FILM NOISE CACHE  |___/
-    v3.0 by mattakins
+    v3.1 by mattakins
     Copyright (C) 2025-2026 Matt Akins.
     License: MIT
 

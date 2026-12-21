@@ -19,23 +19,24 @@ Pixel Transparency recreates the reflective look of a Game Boy Color LCD. Bright
 
 ## What’s new in v3.1
 
+- Slang and GLSL now include the same 20 presets.
 - AGS001 and Dot bring both effects to eight grid styles.
 - Each effect has its own preset folder and an Accurate shortcut.
 - Grid code and assets live in separate folders alongside the shared core.
 
 ## Install and load in RetroArch
 
-1. Copy the entire [`Slang/`](Slang/) folder into RetroArch’s shaders directory. You can rename the folder to `Pixel Transparency`. Keep the files inside it together.
-2. Load a game with a Slang-compatible video driver.
-3. Open **Quick Menu → Shaders → Load Preset** and browse to the copied folder.
-4. Choose [Pixel Transparency](Slang/Pixel%20Transparency.slangp) for transparency and shadows or [Sunlight Shimmer](Slang/Sunlight%20Shimmer.slangp) for added glare and rainbow shimmer.
+1. Choose a folder for your video driver. Use [Slang](Slang/) for Vulkan or [GLSL](GLSL/) for OpenGL (`gl`).
+2. Copy the whole folder into RetroArch’s shaders directory. Keep its contents together.
+3. Load a game and open **Quick Menu → Shaders → Load Preset**.
+4. Choose **Pixel Transparency** for transparency and shadows or **Sunlight Shimmer** for added glare and rainbow shimmer. Use `.slangp` for Slang or `.glslp` for GLSL.
 5. Enable color correction and interframe blending in the core options where available.
 
-Both presets use Authentic GBC Fast. Load them directly. If you previously saved a preset that references the old `handheld/` or `presets/` paths, load the new preset and save it again.
+Both presets use Authentic GBC Fast. Load them directly. If you previously saved a preset that references the old `handheld/` or `presets/` paths or `pixel_transparency.glslp`, load the new preset and save it again.
 
 ## Choose a grid
 
-Open [Pixel Transparency/](Slang/Pixel%20Transparency/) or [Sunlight Shimmer/](Slang/Sunlight%20Shimmer/) to choose a grid for that effect.
+Open the **Pixel Transparency** or **Sunlight Shimmer** folder inside your chosen format to select a grid.
 
 Both folders include AGS001, Authentic GBC Fast, Dot, LCD Grid v2, LCD1x, LCD3x, Simpletex LCD and ZFast LCD.
 
@@ -44,20 +45,17 @@ Under **Shader Parameters → Grid**, choose how the grid combines with the effe
 - **Soft (0)** applies transparency and lighting over the grid. This is the default.
 - **Accurate (1)** applies the grid after the screen effects.
 
-Each folder also includes an `Accurate.slangp` shortcut for Authentic GBC Fast in Accurate mode.
+Each folder also includes an **Accurate** shortcut for Authentic GBC Fast in Accurate mode.
 
 ## How the shader is organized
 
-- [`Slang/shaders/core/`](Slang/shaders/core/) holds the shared parameters, cache passes and compositing code for both effects.
-- [`Slang/shaders/grids/`](Slang/shaders/grids/) holds one folder per grid. Each folder includes its controls, passes, source notices and any extra dependencies, such as Simpletex LCD’s paper texture.
+- [Slang shaders](Slang/shaders/) and [GLSL source](GLSL/src/) both use `core/` for shared code and `grids/` for individual grids.
+- Each grid folder contains its controls, passes, source notices and any extra assets, such as Simpletex LCD’s paper texture.
+- RetroArch loads the generated files in [GLSL/shaders/](GLSL/shaders/). Edit [GLSL/src/](GLSL/src/) and run `python3 GLSL/build.py` from the repository root to rebuild them.
 
 To add a grid, copy a similar grid folder, adapt its code and controls, then add a preset to each effect folder. Keep the source attribution and license notices with the grid.
 
-To remove a grid, delete its folder and both matching presets. If you remove Authentic GBC Fast, also update or remove the two top-level presets and both Accurate shortcuts.
-
-## Other downloads
-
-The [`pixel_transparency-glsl/`](pixel_transparency-glsl/) folder contains the older GLSL release. It has not been updated to the v3.1 pipeline.
+To remove a grid, delete its folder and both matching presets. For GLSL, remove the grid from both `src/grids/` and `shaders/grids/`. If you remove Authentic GBC Fast, also update or remove the two top-level presets and both Accurate shortcuts.
 
 ![Pixel Transparency with LCD1x](Screenshots/lcd1x%20-%202.png)
 
@@ -69,7 +67,7 @@ Matt Akins’s original shader code is [MIT licensed](LICENSE). Third-party grid
 |---|---|---|
 | `ags001` | mGBA AGS-001 and AGS-001 Light by endrift | MPL-2.0 |
 | `authentic_gbc_fast` | Authentic GBC by fishku | Public domain (CC0) |
-| `dot` | Dot by Themaister | Public domain per the GLSL and Cg versions |
+| `dot` | Dot by Themaister | Public domain |
 | `lcd3x` | lcd3x by Gigaherz | Public domain |
 | `lcd1x` | lcd1x by jdgleaver, based on lcd3x | GPL-2.0-or-later |
 | `zfast_lcd` | zfast_lcd by Greg Hogan (SoltanGris42) | GPL-2.0-or-later |

@@ -38,7 +38,7 @@ Both presets use Authentic GBC Fast. Load them directly. If you previously saved
 
 Open [Pixel Transparency/](Slang/Pixel%20Transparency/) or [Sunlight Shimmer/](Slang/Sunlight%20Shimmer/) to choose a grid for that effect.
 
-Both folders include AGS001, Authentic GBC Fast, Dot, LCD Grid v2, LCD1x, LCD3x, SimpleTex LCD and ZFast LCD.
+Both folders include AGS001, Authentic GBC Fast, Dot, LCD Grid v2, LCD1x, LCD3x, Simpletex LCD and ZFast LCD.
 
 Under **Shader Parameters → Grid**, choose how the grid combines with the effects.
 
@@ -50,7 +50,7 @@ Each folder also includes an `Accurate.slangp` shortcut for Authentic GBC Fast i
 ## How the shader is organized
 
 - [`Slang/shaders/core/`](Slang/shaders/core/) holds the shared parameters, cache passes and compositing code for both effects.
-- [`Slang/shaders/grids/`](Slang/shaders/grids/) holds one folder per grid. Each folder includes its controls, passes, source notices and any extra dependencies, such as SimpleTex LCD’s paper texture.
+- [`Slang/shaders/grids/`](Slang/shaders/grids/) holds one folder per grid. Each folder includes its controls, passes, source notices and any extra dependencies, such as Simpletex LCD’s paper texture.
 
 To add a grid, copy a similar grid folder, adapt its code and controls, then add a preset to each effect folder. Keep the source attribution and license notices with the grid.
 

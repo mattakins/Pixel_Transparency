@@ -1,7 +1,6 @@
 // Dot – Grid
-// Adapted from handheld/shaders/dot.slang.
-// Author: Themaister. License: Public domain, as stated in the GLSL and Cg
-// versions of the shader (dot.slang has no header).
+// Adapted from Dot by Themaister.
+// License: Public domain.
 //
 // The files in this folder are under the same license.
 

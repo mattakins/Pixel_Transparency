@@ -1,15 +1,11 @@
 // Simpletex LCD – Grid
-// Adapted from handheld/shaders/simpletex_lcd/simpletex_lcd.slang.
-// Makes use of the 'line weighting' equation from zfast_lcd_standard
-// [original zfast_lcd_standard code copyright (C) 2017 Greg Hogan
-// (SoltanGris42)]. Other code by jdgleaver.
+// Adapted from Simpletex LCD by jdgleaver.
+// Line weighting derived from zfast_lcd_standard.
+// Original zfast_lcd_standard code copyright (C) 2017 Greg Hogan
+// (SoltanGris42).
+// License: GPL-2.0-or-later.
 //
-// This program is free software; you can redistribute it and/or modify it
-// under the terms of the GNU General Public License as published by the Free
-// Software Foundation; either version 2 of the License, or (at your option)
-// any later version.
-//
-// The files in this folder are under the same license.
+// The shader files in this folder are under the same license.
 
 #pragma stage vertex
 void prepareLCD() {

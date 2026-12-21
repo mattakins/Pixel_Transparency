@@ -1,11 +1,7 @@
-// zfast LCD – Grid
-// Adapted from handheld/shaders/zfast_lcd.slang (zfast_lcd_standard).
-// Copyright (C) 2017 Greg Hogan (SoltanGris42)
-//
-// This program is free software; you can redistribute it and/or modify it
-// under the terms of the GNU General Public License as published by the Free
-// Software Foundation; either version 2 of the License, or (at your option)
-// any later version.
+// ZFast LCD – Grid
+// Adapted from ZFast LCD by Greg Hogan (SoltanGris42).
+// Copyright (C) 2017 Greg Hogan (SoltanGris42).
+// License: GPL-2.0-or-later.
 //
 // The files in this folder are under the same license.
 

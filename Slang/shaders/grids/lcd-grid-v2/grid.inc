@@ -1,8 +1,5 @@
 // LCD Grid v2 – Grid
-// Geometry and color reconstruction follow lcd-cgwg/lcd-grid-v2.slang by cgwg.
-// No license is stated upstream.
-//
-// The files in this folder adapt that shader.
+// Adapted from LCD Grid v2 by cgwg.
 
 #pragma stage vertex
 layout(location = 12) flat out vec3 grid_red;

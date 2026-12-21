@@ -1,10 +1,9 @@
-// Authentic GBC – Coverage Functions
-// Adapted from authentic_gbc/authentic_gbc_fast.slang by fishku.
-// Copyright (C) 2024-2025 fishku. License: Public domain (CC0).
+// Authentic GBC Fast – Grid
+// Adapted from Authentic GBC Fast by fishku.
+// Copyright (C) 2024-2025 fishku.
+// License: Public domain (CC0).
+//
 // The files in this folder are under the same license.
-
-// Coverage adapted from authentic_gbc_fast.slang for reusable grid stages.
-// Keep the standalone LCD shader and its native colour-conversion pass intact.
 
 #pragma stage vertex
 #include "shared.inc"

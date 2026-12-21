@@ -1,12 +1,7 @@
 // LCD1x – Grid
-// Adapted from handheld/shaders/lcd1x.slang, a slightly tweaked version of
-// lcd3x. Original code written by Gigaherz and released into the public
-// domain. Edited by jdgleaver.
-//
-// This program is free software; you can redistribute it and/or modify it
-// under the terms of the GNU General Public License as published by the Free
-// Software Foundation; either version 2 of the License, or (at your option)
-// any later version.
+// Adapted from LCD1x by jdgleaver.
+// Based on LCD3x by Gigaherz.
+// License: GPL-2.0-or-later.
 //
 // The files in this folder are under the same license.
 

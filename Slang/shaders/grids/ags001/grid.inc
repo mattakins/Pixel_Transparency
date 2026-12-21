@@ -1,10 +1,6 @@
 // AGS-001 – Grid
-// Adapted from mgba/ags001.slang and mgba/ags001-light.slang.
-// Author: endrift. License: MPL 2.0.
-//
-// This Source Code Form is subject to the terms of the Mozilla Public
-// License, v. 2.0. If a copy of the MPL was not distributed with this
-// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+// Adapted from mGBA AGS-001 and AGS-001 Light by endrift.
+// License: MPL-2.0.
 //
 // The files in this folder are under the same license.
 

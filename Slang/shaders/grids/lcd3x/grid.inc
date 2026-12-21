@@ -1,6 +1,6 @@
 // LCD3x – Grid
-// Adapted from handheld/shaders/lcd3x.slang.
-// Author: Gigaherz. License: Public domain.
+// Adapted from LCD3x by Gigaherz.
+// License: Public domain.
 //
 // The files in this folder are under the same license.
 

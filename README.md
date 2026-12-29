@@ -63,7 +63,7 @@ To remove a grid, delete its folder and both matching presets. For GLSL, remove 
 
 ## License
 
-Matt Akins’s original shader code is [MIT licensed](LICENSE). Third-party grid code retains its original terms.
+My original shader code is [MIT licensed](LICENSE). Third-party grid code retains its original terms.
 
 | Grid folder | Adapted from | License |
 |---|---|---|

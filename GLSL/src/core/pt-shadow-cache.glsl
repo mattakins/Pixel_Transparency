@@ -14,7 +14,7 @@
     License: MIT
 
     Builds the source-cell shadow cache before LCD rendering.
-    GLSL port of pt-0-shadow-cache.slang. The preset gives this pass a
+    GLSL port of pt-shadow-cache.slang. The preset gives this pass a
     floating-point buffer and the alias PixelShadowCache.
 
 */

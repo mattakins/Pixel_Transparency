@@ -1,4 +1,4 @@
-// Built from src/core/pt-0-shadow-cache.glsl by build.py. Edit the source, then rebuild.
+// Built from src/core/pt-shadow-cache.glsl by build.py. Edit the source, then rebuild.
 
 #pragma parameter PT_ENABLE 			"=== Pixel Transparency v3.1 === (OFF/ON)" 1.0 0.0 1.0 1.0
 #pragma parameter PT_HIDE_CONTENT 		" *  More grids in the two effect folders" 0.0 0.0 2.0 1.0
@@ -51,7 +51,7 @@
     License: MIT
 
     Builds the source-cell shadow cache before LCD rendering.
-    GLSL port of pt-0-shadow-cache.slang. The preset gives this pass a
+    GLSL port of pt-shadow-cache.slang. The preset gives this pass a
     floating-point buffer and the alias PixelShadowCache.
 
 */

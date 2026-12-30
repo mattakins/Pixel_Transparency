@@ -15,7 +15,7 @@
 
     Caches four procedural noise corners per lattice cell for the sunlight field.
     Sunlight Shimmer only; the preset uses a 128 x 128 floating-point texture
-    with the alias FilmNoiseCache. GLSL port of pt-2-film-noise-cache.slang.
+    with the alias FilmNoiseCache. GLSL port of pt-film-noise-cache.slang.
 
 */
 

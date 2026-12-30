@@ -15,7 +15,7 @@
 
     Generates the smooth sunlight rainbow and glare field.
     Sunlight Shimmer only; the preset uses a 256 x 256 floating-point texture
-    with the alias LightField. GLSL port of pt-3-light-cache.slang.
+    with the alias LightField. GLSL port of pt-light-cache.slang.
 
 */
 

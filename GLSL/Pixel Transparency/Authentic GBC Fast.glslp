@@ -6,7 +6,7 @@ scale_type0 = source
 srgb_framebuffer0 = true
 alias0 = PTLinearColour
 
-shader1 = ../shaders/core/pt-0-shadow-cache.glsl
+shader1 = ../shaders/core/pt-shadow-cache.glsl
 alias1 = PixelShadowCache
 float_framebuffer1 = true
 filter_linear1 = false

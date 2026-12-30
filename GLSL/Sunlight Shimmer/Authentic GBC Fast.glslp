@@ -6,7 +6,7 @@ scale_type0 = source
 srgb_framebuffer0 = true
 alias0 = PTLinearColour
 
-shader1 = ../shaders/core/pt-0-shadow-cache.glsl
+shader1 = ../shaders/core/pt-shadow-cache.glsl
 alias1 = PixelShadowCache
 float_framebuffer1 = true
 filter_linear1 = false
@@ -37,7 +37,7 @@ filter_linear4 = false
 scale_type4 = viewport
 alias4 = LCDInput
 
-shader5 = ../shaders/core/pt-2-film-noise-cache.glsl
+shader5 = ../shaders/core/pt-film-noise-cache.glsl
 alias5 = FilmNoiseCache
 float_framebuffer5 = true
 filter_linear5 = false
@@ -45,7 +45,7 @@ scale_type5 = absolute
 scale_x5 = 128
 scale_y5 = 128
 
-shader6 = ../shaders/core/pt-3-light-cache.glsl
+shader6 = ../shaders/core/pt-light-cache.glsl
 alias6 = LightField
 float_framebuffer6 = true
 filter_linear6 = false

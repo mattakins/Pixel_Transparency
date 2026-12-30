@@ -1,6 +1,6 @@
 shaders = 5
 
-shader0 = ../shaders/core/pt-0-shadow-cache.glsl
+shader0 = ../shaders/core/pt-shadow-cache.glsl
 alias0 = PixelShadowCache
 float_framebuffer0 = true
 filter_linear0 = false

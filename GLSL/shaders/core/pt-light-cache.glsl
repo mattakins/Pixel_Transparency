@@ -1,4 +1,4 @@
-// Built from src/core/pt-3-light-cache.glsl by build.py. Edit the source, then rebuild.
+// Built from src/core/pt-light-cache.glsl by build.py. Edit the source, then rebuild.
 
 #pragma parameter PT_ENABLE 			"=== Pixel Transparency v3.1 === (OFF/ON)" 1.0 0.0 1.0 1.0
 #pragma parameter PT_HIDE_CONTENT 		" *  More grids in the two effect folders" 0.0 0.0 2.0 1.0
@@ -72,7 +72,7 @@
 
     Generates the smooth sunlight rainbow and glare field.
     Sunlight Shimmer only; the preset uses a 256 x 256 floating-point texture
-    with the alias LightField. GLSL port of pt-3-light-cache.slang.
+    with the alias LightField. GLSL port of pt-light-cache.slang.
 
 */
 

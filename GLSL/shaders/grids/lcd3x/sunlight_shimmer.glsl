@@ -1,5 +1,11 @@
 // Built from src/grids/lcd3x/sunlight_shimmer.glsl by build.py. Edit the source, then rebuild.
 
+// LCD3x – Sunlight Shimmer Final Pass
+
+// Pixel Transparency core v3.1 by mattakins
+// Copyright (C) 2025-2026 Matt Akins.
+// License: MIT
+
 #pragma parameter PT_GRID				"== GRID - LCD3x == (0=Soft, 1=Accurate)" 0.0 0.0 1.0 1.0
 #pragma parameter brighten_scanlines	"      ↳ Brighten scanlines" 16.0 1.0 32.0 0.5
 #pragma parameter brighten_lcd			"      ↳ Brighten LCD" 4.0 1.0 12.0 0.1
@@ -61,106 +67,16 @@
 #pragma parameter PT_LIGHT_X 			"          ↳ X" 0.5 -1.0 2.0 0.01
 #pragma parameter PT_LIGHT_Y 			"          ↳ Y" 0.5 -1.0 2.0 0.01
 
-// LCD3x – Sunlight Shimmer Final Pass
-
 #define PT_LIGHT_FIELD
 #define PT_CUSTOM_LCD
 // LCD3x – Parameters
-
-/*
-  ____  _          _
- |  _ \(_)_  _____| |
- | |_) | \ \/ / _ \ |
- |  __/| |>  <  __/ |
- |_|___|_/_/\_\___|_|
- |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
-   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
-   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
-   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
-                          |_|              GRID PARAMETERS  |___/
-    v3.1 by mattakins
-    Copyright (C) 2025-2026 Matt Akins.
-    License: MIT
-
-    Grid controls shared by all grids. Each family's parameters.inc holds
-    its own controls and uniform layout, then includes this file.
-
-*/
 
 // Each family declares PT_GRID first so it heads the grid section, and
 // includes this file after its own controls so these close the section. They
 // mix grid brightness into pixel transparency. In Accurate placement the LCD
 // input is grid-free, so they have no effect there.
-/*
-  ____  _          _
- |  _ \(_)_  _____| |
- | |_) | \ \/ / _ \ |
- |  __/| |>  <  __/ |
- |_|___|_/_/\_\___|_|
- |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
-   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
-   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
-   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
-                          |_|             FINAL COMPOSITOR  |___/
-    v3.1 by mattakins
-    Copyright (C) 2025-2026 Matt Akins.
-    License: MIT
-
-    Final-pass setup shared by every grid. A grid's final pass includes this
-    file, then its own grid code, then pt-compositor-main.inc.
-
-*/
-
-/*
-  ____  _          _
- |  _ \(_)_  _____| |
- | |_) | \ \/ / _ \ |
- |  __/| |>  <  __/ |
- |_|___|_/_/\_\___|_|
- |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
-   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
-   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
-   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
-                          |_|      TRANSPARENCY COMPOSITOR  |___/
-    v3.1 by mattakins
-    Copyright (C) 2025-2026 Matt Akins.
-    License: MIT
-
-    Grid shaders look great on Game Boy Color games - except for one glaring issue.
-
-    With no backlight, the original devices didn't render white pixels. Light pixels
-    appeared as transparent areas where the backing material of the screen showed through.
-    Many games relied on this effect for transparent backgrounds that now render on modern
-    displays as eye-searing white pixels. No more! Pixel Transparency simulates this unique effect.
-
-    Choose a grid in the Pixel Transparency or Sunlight Shimmer preset folder.
-
-    Shared transparency rendering: paper backing, pixel alpha, shadows and tint.
-    GLSL port of pixel_transparency.inc.
-
-*/
 
 // Final-pass transparency shared by all grids. Source sampling stays nearest.
-
-/*
-  ____  _          _
- |  _ \(_)_  _____| |
- | |_) | \ \/ / _ \ |
- |  __/| |>  <  __/ |
- |_|___|_/_/\_\___|_|
- |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
-   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
-   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
-   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
-                          |_|      TRANSPARENCY PARAMETERS  |___/
-    v3.1 by mattakins
-    Copyright (C) 2025-2026 Matt Akins.
-    License: MIT
-
-    Shared Pixel Transparency controls used by the cache and compositor stages.
-    Preserves parameter identifiers, ordering, defaults and ranges.
-
-*/
 
 // Shared GLSL setup: runs on GLSL 1.10 to 4.x and GLSL ES 1.00 and 3.00.
 // RetroArch compiles each file twice, with VERTEX or FRAGMENT defined.
@@ -706,29 +622,6 @@ vec3 applyGrid(vec3 color, vec2 uv, vec2 outputSize) {
          + vec3(PT_GRID_BRIGHTNESS);
 }
 #endif
-/*
-  ____  _          _
- |  _ \(_)_  _____| |
- | |_) | \ \/ / _ \ |
- |  __/| |>  <  __/ |
- |_|___|_/_/\_\___|_|
- |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
-   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
-   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
-   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
-                          |_|        FINAL COMPOSITOR MAIN  |___/
-    v3.1 by mattakins
-    Copyright (C) 2025-2026 Matt Akins.
-    License: MIT
-
-    Final-pass entry logic, included after the grid's own code. Combines
-    transparency, optional sunlight, Accurate placement and final dither.
-
-    Define PT_GRID_OPAQUE for opaque output in Accurate mode.
-
-    Grids without PT_CUSTOM_LCD supply their own finishGrid().
-
-*/
 
 #if defined(FRAGMENT)
 #ifdef PT_CUSTOM_LCD
@@ -745,30 +638,6 @@ vec4 finishGrid(vec4 color) {
 #endif
 
 #ifdef PT_LIGHT_FIELD
-/*
-  ____  _          _
- |  _ \(_)_  _____| |
- | |_) | \ \/ / _ \ |
- |  __/| |>  <  __/ |
- |_|___|_/_/\_\___|_|
- |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
-   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
-   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
-   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
-                          |_|             SUNLIGHT SHIMMER  |___/
-    v3.1 by mattakins
-    Copyright (C) 2025-2026 Matt Akins.
-    License: MIT
-
-    SUNLIGHT SHIMMER EDITION: Light and shadows move with your device!
-    Tilt your device and shadows shift with it. Glare sweeps across your screen. And just like the
-    Game Boy Color in sunlight, you see a brilliant rainbow shimmer in the background.
-
-    Applies the cached optical field to the full-resolution transparency result.
-    Keeps reflection handling and final-dither hooks in the output stage.
-    GLSL port of sunlight_shimmer.inc.
-
-*/
 
 // Apply optical tint to full-resolution game pixels and LCD detail.
 // Screen order: the rainbow tints light that passes through the pixels, the
@@ -860,22 +729,3 @@ void main() {
     FragColor = pt_color;
 }
 #endif
-/*
-  ____  _          _
- |  _ \(_)_  _____| |
- | |_) | \ \/ / _ \ |
- |  __/| |>  <  __/ |
- |_|___|_/_/\_\___|_|
- |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
-   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
-   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
-   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
-                          |_|          SUNLIGHT PARAMETERS  |___/
-    v3.1 by mattakins
-    Copyright (C) 2025-2026 Matt Akins.
-    License: MIT
-
-    Shared Sunlight Shimmer controls for the lighting cache and compositor.
-    Preserves parameter identifiers, ordering, defaults and ranges.
-
-*/

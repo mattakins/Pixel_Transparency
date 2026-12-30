@@ -1,5 +1,26 @@
 // Built from src/core/pt-shadow-cache.glsl by build.py. Edit the source, then rebuild.
 
+/*
+  ____  _          _
+ |  _ \(_)_  _____| |
+ | |_) | \ \/ / _ \ |
+ |  __/| |>  <  __/ |
+ |_|___|_/_/\_\___|_|
+ |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
+   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
+   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
+   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
+                          |_|                 SHADOW CACHE  |___/
+    v3.1 by mattakins
+    Copyright (C) 2025-2026 Matt Akins.
+    License: MIT
+
+    Builds the source-cell shadow cache before LCD rendering.
+    GLSL port of pt-shadow-cache.slang. The preset gives this pass a
+    floating-point buffer and the alias PixelShadowCache.
+
+*/
+
 #pragma parameter PT_ENABLE 			"=== Pixel Transparency v3.1 === (OFF/ON)" 1.0 0.0 1.0 1.0
 #pragma parameter PT_HIDE_CONTENT 		" *  More grids in the two effect folders" 0.0 0.0 2.0 1.0
 #pragma parameter PT_DEFER_DITHER 		" *  Turn ON Core > Color Correction & Interframe Blending" 0.0 0.0 1.0 1.0
@@ -34,47 +55,6 @@
 #pragma parameter SECTION_PERF 			"== PERFORMANCE ==" 0.0 0.0 1.0 1.0
 #pragma parameter PT_PAPER_NOISE_FAST 	"      ↳ Background texture (0=Fast, 1=Full)" 1.0 0.0 1.0 1.0
 #pragma parameter PT_SHADOW_FAST_BLUR 	"      ↳ Shadow blur (Fast / Smooth)" 1.0 0.0 1.0 1.0
-
-/*
-  ____  _          _
- |  _ \(_)_  _____| |
- | |_) | \ \/ / _ \ |
- |  __/| |>  <  __/ |
- |_|___|_/_/\_\___|_|
- |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
-   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
-   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
-   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
-                          |_|                 SHADOW CACHE  |___/
-    v3.1 by mattakins
-    Copyright (C) 2025-2026 Matt Akins.
-    License: MIT
-
-    Builds the source-cell shadow cache before LCD rendering.
-    GLSL port of pt-shadow-cache.slang. The preset gives this pass a
-    floating-point buffer and the alias PixelShadowCache.
-
-*/
-
-/*
-  ____  _          _
- |  _ \(_)_  _____| |
- | |_) | \ \/ / _ \ |
- |  __/| |>  <  __/ |
- |_|___|_/_/\_\___|_|
- |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
-   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
-   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
-   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
-                          |_|      TRANSPARENCY PARAMETERS  |___/
-    v3.1 by mattakins
-    Copyright (C) 2025-2026 Matt Akins.
-    License: MIT
-
-    Shared Pixel Transparency controls used by the cache and compositor stages.
-    Preserves parameter identifiers, ordering, defaults and ranges.
-
-*/
 
 // Shared GLSL setup: runs on GLSL 1.10 to 4.x and GLSL ES 1.00 and 3.00.
 // RetroArch compiles each file twice, with VERTEX or FRAGMENT defined.

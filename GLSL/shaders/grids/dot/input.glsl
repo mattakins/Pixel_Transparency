@@ -1,5 +1,11 @@
 // Built from src/grids/dot/input.glsl by build.py. Edit the source, then rebuild.
 
+// Dot – Grid Input Pass
+
+// Pixel Transparency core v3.1 by mattakins
+// Copyright (C) 2025-2026 Matt Akins.
+// License: MIT
+
 #pragma parameter PT_GRID				"== GRID - Dot == (0=Soft, 1=Accurate)" 0.0 0.0 1.0 1.0
 #pragma parameter gamma					"      ↳ Dot gamma" 2.4 0.0 5.0 0.05
 #pragma parameter shine					"      ↳ Dot shine" 0.05 0.0 0.5 0.01
@@ -8,56 +14,14 @@
 #pragma parameter PT_GRID_COLOR_MIX		"      ↳ Line visibility on color pixels (Soft only)" 0.0 0.0 1.0 0.05
 #pragma parameter PT_GRID_WHITE_MIX		"      ↳ Line visibility on white pixels (Soft only)" 0.0 0.0 1.0 0.05
 
-// Dot – Grid Input Pass
-
 #define PT_GRID_READS_SOURCE
 #define PT_GRID_INPUT
 // Dot – Parameters
-
-/*
-  ____  _          _
- |  _ \(_)_  _____| |
- | |_) | \ \/ / _ \ |
- |  __/| |>  <  __/ |
- |_|___|_/_/\_\___|_|
- |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
-   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
-   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
-   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
-                          |_|              GRID PARAMETERS  |___/
-    v3.1 by mattakins
-    Copyright (C) 2025-2026 Matt Akins.
-    License: MIT
-
-    Grid controls shared by all grids. Each family's parameters.inc holds
-    its own controls and uniform layout, then includes this file.
-
-*/
 
 // Each family declares PT_GRID first so it heads the grid section, and
 // includes this file after its own controls so these close the section. They
 // mix grid brightness into pixel transparency. In Accurate placement the LCD
 // input is grid-free, so they have no effect there.
-/*
-  ____  _          _
- |  _ \(_)_  _____| |
- | |_) | \ \/ / _ \ |
- |  __/| |>  <  __/ |
- |_|___|_/_/\_\___|_|
- |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
-   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
-   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
-   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
-                          |_|                   GRID INPUT  |___/
-    v3.1 by mattakins
-    Copyright (C) 2025-2026 Matt Akins.
-    License: MIT
-
-    Shared input pass for grids using the standard vertex setup.
-    Reconstructs game pixels and applies the grid when placement is Soft.
-    GLSL port of pt-grid-input.inc. The preset gives this pass the alias LCDInput.
-
-*/
 
 // Shared GLSL setup: runs on GLSL 1.10 to 4.x and GLSL ES 1.00 and 3.00.
 // RetroArch compiles each file twice, with VERTEX or FRAGMENT defined.
@@ -213,29 +177,6 @@ vec3 applyGrid(vec3 color, vec2 uv, vec2 outputSize) {
     return dotGrid(uv, color, false);
 }
 #endif
-/*
-  ____  _          _
- |  _ \(_)_  _____| |
- | |_) | \ \/ / _ \ |
- |  __/| |>  <  __/ |
- |_|___|_/_/\_\___|_|
- |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
-   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
-   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
-   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
-                          |_|              GRID INPUT MAIN  |___/
-    v3.1 by mattakins
-    Copyright (C) 2025-2026 Matt Akins.
-    License: MIT
-
-    Input pass entry point, included after the grid's grid.inc.
-
-    Options a grid's input.glsl can define before its includes:
-      PT_GRID_SAMPLE_CENTER  Soft samples the game pixel center.
-      PT_GRID_READS_SOURCE   Soft draws gridImage() from native pixels.
-      PT_GRID_CUSTOM_INPUT   The grid supplies its own main().
-
-*/
 
 #if defined(FRAGMENT)
 #ifndef PT_GRID_READS_SOURCE

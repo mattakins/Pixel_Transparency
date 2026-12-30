@@ -1,5 +1,15 @@
 // Built from src/grids/authentic_gbc_fast/cache_y.glsl by build.py. Edit the source, then rebuild.
 
+// Authentic GBC – Y Coverage Cache
+// Adapted from authentic_gbc/authentic_gbc_fast.slang by fishku.
+// Cache one-dimensional grid overlap at the final viewport's pixel spacing.
+// GLSL port of cache_y.slang. The preset gives this pass a floating-point
+// buffer and the alias PTGridYCache.
+
+// Pixel Transparency core v3.1 by mattakins
+// Copyright (C) 2025-2026 Matt Akins.
+// License: MIT
+
 #pragma parameter PT_GRID						"== GRID - Authentic GBC == (0=Soft, 1=Accurate)" 0.0 0.0 1.0 1.0
 #pragma parameter AUTH_GBC_BRIG					"      ↳ Add brightness" 0.6 0.0 1.0 0.05
 #pragma parameter AUTH_GBC_BLUR					"      ↳ Anti-banding smoothing" 0.3 0.0 1.0 0.05
@@ -10,36 +20,10 @@
 #pragma parameter PT_GRID_COLOR_MIX		"      ↳ Line visibility on color pixels (Soft only)" 0.0 0.0 1.0 0.05
 #pragma parameter PT_GRID_WHITE_MIX		"      ↳ Line visibility on white pixels (Soft only)" 0.0 0.0 1.0 0.05
 
-// Authentic GBC – Y Coverage Cache
-// Adapted from authentic_gbc/authentic_gbc_fast.slang by fishku.
-// Cache one-dimensional grid overlap at the final viewport's pixel spacing.
-// GLSL port of cache_y.slang. The preset gives this pass a floating-point
-// buffer and the alias PTGridYCache.
-
 // Authentic GBC – Parameters
 
 // Controls for the integrated Authentic GBC grid. The Authentic GBC controls
 // keep upstream's names, defaults and ranges; only their labels are restyled.
-
-/*
-  ____  _          _
- |  _ \(_)_  _____| |
- | |_) | \ \/ / _ \ |
- |  __/| |>  <  __/ |
- |_|___|_/_/\_\___|_|
- |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
-   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
-   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
-   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
-                          |_|              GRID PARAMETERS  |___/
-    v3.1 by mattakins
-    Copyright (C) 2025-2026 Matt Akins.
-    License: MIT
-
-    Grid controls shared by all grids. Each family's parameters.inc holds
-    its own controls and uniform layout, then includes this file.
-
-*/
 
 // Each family declares PT_GRID first so it heads the grid section, and
 // includes this file after its own controls so these close the section. They

@@ -1,5 +1,26 @@
 // Built from src/core/pt-light-cache.glsl by build.py. Edit the source, then rebuild.
 
+/*
+  ____  _          _
+ |  _ \(_)_  _____| |
+ | |_) | \ \/ / _ \ |
+ |  __/| |>  <  __/ |
+ |_|___|_/_/\_\___|_|
+ |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
+   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
+   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
+   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
+                          |_|                  LIGHT CACHE  |___/
+    v3.1 by mattakins
+    Copyright (C) 2025-2026 Matt Akins.
+    License: MIT
+
+    Generates the smooth sunlight rainbow and glare field.
+    Sunlight Shimmer only; the preset uses a 256 x 256 floating-point texture
+    with the alias LightField. GLSL port of pt-light-cache.slang.
+
+*/
+
 #pragma parameter PT_ENABLE 			"=== Pixel Transparency v3.1 === (OFF/ON)" 1.0 0.0 1.0 1.0
 #pragma parameter PT_HIDE_CONTENT 		" *  More grids in the two effect folders" 0.0 0.0 2.0 1.0
 #pragma parameter PT_DEFER_DITHER 		" *  Turn ON Core > Color Correction & Interframe Blending" 0.0 0.0 1.0 1.0
@@ -55,68 +76,7 @@
 #pragma parameter PT_LIGHT_X 			"          ↳ X" 0.5 -1.0 2.0 0.01
 #pragma parameter PT_LIGHT_Y 			"          ↳ Y" 0.5 -1.0 2.0 0.01
 
-/*
-  ____  _          _
- |  _ \(_)_  _____| |
- | |_) | \ \/ / _ \ |
- |  __/| |>  <  __/ |
- |_|___|_/_/\_\___|_|
- |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
-   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
-   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
-   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
-                          |_|                  LIGHT CACHE  |___/
-    v3.1 by mattakins
-    Copyright (C) 2025-2026 Matt Akins.
-    License: MIT
-
-    Generates the smooth sunlight rainbow and glare field.
-    Sunlight Shimmer only; the preset uses a 256 x 256 floating-point texture
-    with the alias LightField. GLSL port of pt-light-cache.slang.
-
-*/
-
 // Interpolate the optical field; game and LCD detail remain at output resolution.
-
-/*
-  ____  _          _
- |  _ \(_)_  _____| |
- | |_) | \ \/ / _ \ |
- |  __/| |>  <  __/ |
- |_|___|_/_/\_\___|_|
- |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
-   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
-   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
-   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
-                          |_|      TRANSPARENCY PARAMETERS  |___/
-    v3.1 by mattakins
-    Copyright (C) 2025-2026 Matt Akins.
-    License: MIT
-
-    Shared Pixel Transparency controls used by the cache and compositor stages.
-    Preserves parameter identifiers, ordering, defaults and ranges.
-
-*/
-
-/*
-  ____  _          _
- |  _ \(_)_  _____| |
- | |_) | \ \/ / _ \ |
- |  __/| |>  <  __/ |
- |_|___|_/_/\_\___|_|
- |_   _| __ __ _ _ __  ___ _ __   __ _ _ __ ___ _ __   ___ _   _
-   | || '__/ _` | '_ \/ __| '_ \ / _` | '__/ _ \ '_ \ / __| | | |
-   | || | | (_| | | | \__ \ |_) | (_| | | |  __/ | | | (__| |_| |
-   |_||_|  \__,_|_| |_|___/ .__/ \__,_|_|  \___|_| |_|\___|\__, |
-                          |_|          SUNLIGHT PARAMETERS  |___/
-    v3.1 by mattakins
-    Copyright (C) 2025-2026 Matt Akins.
-    License: MIT
-
-    Shared Sunlight Shimmer controls for the lighting cache and compositor.
-    Preserves parameter identifiers, ordering, defaults and ranges.
-
-*/
 
 // Shared GLSL setup: runs on GLSL 1.10 to 4.x and GLSL ES 1.00 and 3.00.
 // RetroArch compiles each file twice, with VERTEX or FRAGMENT defined.

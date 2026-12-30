@@ -9,7 +9,9 @@
 # Pixel Transparency Shader
 _v3.1 by mattakins · Copyright (C) 2025–2026 Matt Akins._
 
-<img width="2240" height="1008" alt="image (28)" src="https://github.com/user-attachments/assets/226d963a-0a63-4959-a64f-4f16d45d55f4" />
+[![Pokémon Polished Crystal · Pokédex, unshaded on the left and Sunlight Shimmer with LCD1x on the right](Screenshots/3.1/Polished-Crystal-Pokedex-LCD1x.png)](Screenshots/3.1/Polished-Crystal-Pokedex-LCD1x.png)
+
+Both sides use accurate GBC color correction. The unshaded left side is brightness-matched to the untouched Sunlight Shimmer + LCD1x capture on the right.
 
 Pixel Transparency recreates the reflective look of a Game Boy Color LCD. Bright pixels reveal a textured backing, with adjustable tint, transparency, and pixel shadows.
 
@@ -59,7 +61,13 @@ To add a grid, copy a similar grid folder, adapt its code and controls, then add
 
 To remove a grid, delete its folder and both matching presets. For GLSL, remove the grid from both `src/grids/` and `shaders/grids/`. If you remove Authentic GBC Fast, also update or remove the two top-level presets and both Accurate shortcuts.
 
-![Pixel Transparency with LCD1x](Screenshots/lcd1x%20-%202.png)
+[![Pokémon Polished Crystal · Trainer card, unshaded on the left and Sunlight Shimmer with LCD1x on the right](Screenshots/3.1/Polished-Crystal-Trainer-Card-LCD1x.png)](Screenshots/3.1/Polished-Crystal-Trainer-Card-LCD1x.png)
+
+[![Link’s Awakening DX · Title screen, unshaded on the left and Sunlight Shimmer with LCD1x on the right](Screenshots/3.1/Links-Awakening-DX-Title-LCD1x.png)](Screenshots/3.1/Links-Awakening-DX-Title-LCD1x.png)
+
+[![Link’s Awakening DX · Village, unshaded on the left and Sunlight Shimmer with LCD1x on the right](Screenshots/3.1/Links-Awakening-DX-Village-LCD1x.png)](Screenshots/3.1/Links-Awakening-DX-Village-LCD1x.png)
+
+[![Mario Tennis, unshaded on the left and Sunlight Shimmer with LCD1x on the right](Screenshots/3.1/Mario-Tennis-LCD1x.png)](Screenshots/3.1/Mario-Tennis-LCD1x.png)
 
 ## License
 
